@@ -1,0 +1,124 @@
+---
+import SegmentedRingProgress from "./lib/SegmentedRingProgress.astro";
+
+const { titulo = "Progreso hasta fin de año", segmentos = 24 } = Astro.props;
+
+const ahora = new Date();
+const anio = ahora.getFullYear();
+const inicio = new Date(anio, 0, 1);
+const fin = new Date(anio + 1, 0, 1);
+const totalMs = fin.getTime() - inicio.getTime();
+const transcurridoMs = Math.max(0, Math.min(totalMs, ahora.getTime() - inicio.getTime()));
+const restanteMs = totalMs - transcurridoMs;
+
+const pctExacto = (transcurridoMs / totalMs) * 100;
+const pct = Math.max(0, Math.min(100, Math.round(pctExacto)));
+const pctRestante = (100 - pctExacto).toFixed(1);
+const dias = Math.floor(restanteMs / 86400000);
+const horas = Math.floor((restanteMs % 86400000) / 3600000);
+---
+
+<section id="progreso" class="panel-anio" data-progreso-anio>
+  <SegmentedRingProgress
+    value={pct}
+    segments={segmentos}
+    label={`Progreso del año ${anio}`}
+    variant="primary"
+    size="lg"
+  />
+
+  <div class="anio-info">
+    <span class="etiqueta-seccion">Cierre de <span data-anio>{anio}</span></span>
+    <h2>{titulo}</h2>
+    <p class="anio-texto">
+      Quedan <strong data-detalle>{dias} {dias === 1 ? "día" : "días"} y {horas} {horas === 1 ? "hora" : "horas"}</strong>­ 
+      para cambiar de año (<span data-restante-pct>{pctRestante}%</span> por delante)
+    </p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-progreso-anio]").forEach((contenedor) => {
+    const ahora = new Date();
+    const anio = ahora.getFullYear();
+    const inicio = new Date(anio, 0, 1);
+    const fin = new Date(anio + 1, 0, 1);
+    const totalMs = fin.getTime() - inicio.getTime();
+    const transcurridoMs = Math.max(0, Math.min(totalMs, ahora.getTime() - inicio.getTime()));
+    const restanteMs = totalMs - transcurridoMs;
+
+    const pctExacto = (transcurridoMs / totalMs) * 100;
+    const pct = Math.max(0, Math.min(100, Math.round(pctExacto)));
+    const dias = Math.floor(restanteMs / 86400000);
+    const horas = Math.floor((restanteMs % 86400000) / 3600000);
+
+    const anillo = contenedor.querySelector(".seg-ring");
+    if (anillo) {
+      anillo.setAttribute("aria-valuenow", String(pct));
+      anillo.setAttribute("aria-label", `Progreso del año ${anio}`);
+
+      const valorNodo = anillo.querySelector(".seg-ring__value");
+      if (valorNodo && valorNodo.firstChild) {
+        valorNodo.firstChild.textContent = String(pct);
+      }
+
+      const segs = anillo.querySelectorAll(".seg-ring__seg");
+      const encendidos = Math.round((pct / 100) * segs.length);
+      segs.forEach((seg, i) => {
+        seg.classList.toggle("seg-ring__seg--on", i < encendidos);
+      });
+    }
+
+    const elAnio = contenedor.querySelector("[data-anio]");
+    const elDetalle = contenedor.querySelector("[data-detalle]");
+    const elRestante = contenedor.querySelector("[data-restante-pct]");
+
+    if (elAnio) elAnio.textContent = String(anio);
+    if (elDetalle) {
+      const txtDias = dias === 1 ? "día" : "días";
+      const txtHoras = horas === 1 ? "hora" : "horas";
+      elDetalle.textContent = `${dias} ${txtDias} y ${horas} ${txtHoras}`;
+    }
+    if (elRestante) {
+      elRestante.textContent = `${(100 - pctExacto).toFixed(1)}%`;
+    }
+  });
+</script>
+
+<style>
+  .panel-anio {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    background-color: var(--c-bg-1);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-xl);
+    padding: 1.75rem 2rem;
+  }
+
+  .anio-info h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.65rem;
+  }
+
+  .anio-texto {
+    margin: 0;
+    color: var(--c-text-2);
+    line-height: 1.6;
+    max-width: 52ch;
+  }
+
+  .anio-texto strong {
+    color: var(--c-text-1);
+    font-weight: normal;
+  }
+
+  @media (max-width: 720px) {
+    .panel-anio {
+      flex-direction: column;
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+      gap: 1.35rem;
+    }
+  }
+</style>

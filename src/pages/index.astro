@@ -1,0 +1,195 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CabeceraNavidad from "../components/CabeceraNavidad.astro";
+import ProgresoAnio from "../components/ProgresoAnio.astro";
+import PiePagina from "../components/PiePagina.astro";
+import AuroraBorderCard from "../components/lib/AuroraBorderCard.astro";
+import RainGlassCard from "../components/lib/RainGlassCard.astro";
+import FireworksButton from "../components/lib/FireworksButton.astro";
+import MuroDeseos from "../components/MuroDeseos.jsx";
+import LiquidOrb from "../components/lib/LiquidOrb.astro";
+import BolaNavidad from "../components/BolaNavidad.jsx";
+---
+
+<BaseLayout title="Postal de Navidad · 2026">
+  <CabeceraNavidad
+    fecha="DIC 2026 · ENE 2027"
+    titulo="Felices fiestas y buen cierre de año"
+    bajada="Una postal montada con Astro, componentes reales de astrocomponents.dev y un muro interactivo y adornos en React."
+  />
+
+  <main class="envoltura contenido-principal">
+    <AuroraBorderCard
+      title="Toca desconectar un rato"
+      subtitle="Después de un trimestre lleno de exámenes, entregas y docker en local."
+      variant="accent"
+      size="lg"
+      duration={9}
+      headingLevel={2}
+      class="aurora-ancha"
+    >
+      <p class="texto-carta">
+        Solo queda desearos unas buenas vacaciones, comidas largas sin mirar el
+        cmd ni contenedores dcoker con imagenes de apache y ganas renovadas para arrancar 2027.
+      </p>
+
+      <div class="fila-brindis">
+        <FireworksButton
+          id="btn-brindis"
+          variant="primary"
+          size="md"
+          sparks={22}
+        >
+          Brindar por 2027
+        </FireworksButton>
+        <span id="estado-brindis" class="estado-brindis">
+          Sin brindis todavía.
+        </span>
+      </div>
+    </AuroraBorderCard>
+
+    <section class="grid-tres">
+      <RainGlassCard
+        title="Descanso real"
+        subtitle="Apagar el ordenador un par de semanas y pasar tiempo con la familia y los amigos."
+        variant="primary"
+        size="md"
+        drops={12}
+        headingLevel={3}
+        class="rain-ancha"
+      />
+      <RainGlassCard
+        title="Menos fallos tontos"
+        subtitle="Que el próximo año los proyectos compilen rápido y sin errores raros de última hora."
+        variant="neutral"
+        size="md"
+        drops={16}
+        headingLevel={3}
+        class="rain-ancha"
+      />
+      <RainGlassCard
+        title="Buen arranque"
+        subtitle="Volver en enero con energía para sacar el curso, las practicas y el TFG."
+        variant="accent"
+        size="md"
+        drops={10}
+        headingLevel={3}
+        class="rain-ancha"
+      />
+    </section>
+
+    <section class="bloque-bolas">
+      <div class="cabecera-bolas">
+        <span class="etiqueta-seccion">Adornos · LiquidOrb + React</span>
+        <h2>Bolas de Navidad</h2>
+        <p class="sub-react">Pulsa cada bola para encenderla y ver el mensaje</p>
+      </div>
+
+      <div class="guirnalda-bolas">
+        <BolaNavidad
+          titulo="Salud"
+          mensaje="Buenos ratos en familia y salud todo el año."
+          cuerda="24px"
+          client:visible
+        >
+          <LiquidOrb size="sm" variant="accent" class="esfera-bola" />
+        </BolaNavidad>
+
+        <BolaNavidad
+          titulo="Calma"
+          mensaje="Desconectar de todo un poco."
+          cuerda="46px"
+          client:visible
+        >
+          <LiquidOrb size="sm" variant="primary" class="esfera-bola" />
+        </BolaNavidad>
+
+        <BolaNavidad
+          titulo="Proyectos"
+          mensaje="Que 2027 arranque con buenas ideas y pocos fallos."
+          cuerda="30px"
+          client:visible
+        >
+          <LiquidOrb size="sm" variant="neutral" class="esfera-bola" />
+        </BolaNavidad>
+      </div>
+    </section>
+
+    <ProgresoAnio titulo="Lo que queda de año" segmentos={24} />
+
+    <MuroDeseos client:visible />
+  </main>
+
+  <PiePagina autor="Daniel" anio="2026" />
+</BaseLayout>
+
+<script>
+  const boton = document.getElementById("btn-brindis");
+  const estado = document.getElementById("estado-brindis");
+  let brindis = 0;
+
+  if (boton && estado) {
+    boton.addEventListener("click", () => {
+      brindis++;
+      estado.textContent =
+        brindis === 1
+          ? "Brindis #1 lanzado. ¡Felices fiestas!"
+          : `${brindis} brindis lanzados. ¡Buen 2027!`;
+    });
+  }
+</script>
+
+<style>
+  .contenido-principal {
+    padding: 2.5rem 0 0;
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  .contenido-principal :global(.aurora-ancha) {
+    max-width: none;
+    width: 100%;
+  }
+
+  .texto-carta {
+    margin: 0 0 1.4rem;
+    color: #d6d0c5;
+    line-height: 1.7;
+    max-width: 64ch;
+  }
+
+  .fila-brindis {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .estado-brindis {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--c-text-2);
+  }
+
+  .grid-tres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+
+  .grid-tres :global(.rain-ancha) {
+    max-width: none;
+    width: 100%;
+  }
+
+  @media (max-width: 720px) {
+    .contenido-principal {
+      padding-top: 1.75rem;
+      gap: 1.5rem;
+    }
+
+    .grid-tres {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

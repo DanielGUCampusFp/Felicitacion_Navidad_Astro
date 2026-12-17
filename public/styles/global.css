@@ -1,0 +1,357 @@
+:root {
+  /* Tokens que esperan los componentes de astrocomponents.dev */
+  --c-bg: #101517;
+  --c-bg-1: #161d20;
+  --c-bg-2: #1f292d;
+  --c-border: #2a3539;
+  --c-text-1: #eae5db;
+  --c-text-2: #a3adaf;
+  --c-primary: #b88a3b;
+  --c-primary-light: #d4b072;
+  --c-on-primary: #101517;
+  --c-accent: #a64450;
+  --c-success: #4a7c68;
+  --c-danger: #d46a74;
+
+  --r-md: 6px;
+  --r-lg: 6px;
+  --r-xl: 10px;
+
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+
+  --font-sans: "Trebuchet MS", "Lucida Sans Unicode", Verdana, sans-serif;
+  --serif: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  --mono: "Courier New", Courier, monospace;
+
+  --c-text-2: #a3adaf;
+  --c-text-3: #6a7578;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--c-text-1);
+  background-color: var(--c-bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, #1d2d2c 0%, transparent 45%),
+    radial-gradient(circle at 88% 35%, #27181c 0%, transparent 42%);
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: normal;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: inherit;
+}
+
+.envoltura {
+  width: min(960px, 100% - 2rem);
+  margin: 0 auto;
+}
+
+.etiqueta-seccion {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-primary-light);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Isla de React: MuroDeseos */
+.bloque-react {
+  background-color: var(--c-bg-1);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xl);
+  padding: 1.75rem;
+}
+
+.bloque-react h2 {
+  margin: 0 0 0.45rem;
+}
+
+.sub-react {
+  margin: 0;
+  color: var(--c-text-2);
+  font-size: 0.94rem;
+}
+
+.form-muro {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--c-text-2);
+  margin-bottom: 0.3rem;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--c-text-1);
+  background-color: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: 1px solid var(--c-primary-light);
+  border-color: var(--c-primary-light);
+}
+
+.btn-muro {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--c-text-1);
+  background: rgba(234, 229, 219, 0.07);
+  border: 1px solid rgba(234, 229, 219, 0.24);
+  padding: 0.65rem 1.3rem;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-muro:hover {
+  background: rgba(212, 176, 114, 0.16);
+  border-color: var(--c-primary-light);
+}
+
+.error-texto {
+  margin: 0;
+  color: #e38690;
+  font-size: 0.88rem;
+}
+
+.lista-muro {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--c-border);
+}
+
+.nota-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.nota-texto {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.nota-autor {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--c-primary-light);
+}
+
+.btn-quitar {
+  background: none;
+  border: none;
+  color: var(--c-text-2);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0.2rem 0.35rem;
+}
+
+.btn-quitar:hover {
+  color: var(--c-text-1);
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .bloque-react {
+    padding: 1.25rem;
+  }
+
+  .nota-item {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+/* Bolas de Navidad (LiquidOrb + BolaNavidad.jsx) */
+.bloque-bolas {
+  background-color: var(--c-bg-1);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xl);
+  padding: 1.75rem 1.75rem 2rem;
+}
+
+.cabecera-bolas h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.65rem;
+}
+
+.guirnalda-bolas {
+  margin-top: 1.5rem;
+  border-top: 1px solid rgba(212, 176, 114, 0.35);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.bola-colgante {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.bola-conjunto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+}
+
+.bola-colgante.activa .bola-conjunto {
+  animation: balanceo-bola 1.6s ease-in-out;
+}
+
+.bola-cuerda {
+  width: 1px;
+  background: rgba(212, 176, 114, 0.5);
+}
+
+.bola-anilla {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--c-primary-light);
+  border-radius: 50%;
+  margin-bottom: -3px;
+}
+
+.bola-casquillo {
+  width: 24px;
+  height: 12px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, #755622 0%, #e5c98e 48%, #755622 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin-bottom: -6px;
+  position: relative;
+  z-index: 2;
+}
+
+.bola-esfera {
+  display: flex;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.bola-esfera:focus-visible {
+  outline: 2px solid var(--c-primary-light);
+  outline-offset: 6px;
+}
+
+.bola-esfera astro-slot {
+  display: contents;
+}
+
+.esfera-bola.liquid-orb {
+  --orb-size: 112px;
+  border-radius: 50%;
+  animation: none;
+  transition: filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bola-esfera:hover .esfera-bola.liquid-orb {
+  filter: brightness(1.08);
+}
+
+.bola-colgante.activa .esfera-bola.liquid-orb {
+  filter: brightness(1.16) saturate(1.18);
+  box-shadow:
+    inset 0 -14px 30px color-mix(in srgb, var(--c-bg) 35%, transparent),
+    inset 0 10px 24px color-mix(in srgb, var(--c-text-1) 42%, transparent),
+    0 0 34px color-mix(in srgb, var(--orb-1) 68%, transparent);
+}
+
+.bola-titulo {
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-primary-light);
+}
+
+.bola-mensaje {
+  margin: 0.5rem 0 0;
+  max-width: 22ch;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--c-text-1);
+}
+
+@keyframes balanceo-bola {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(7deg); }
+  45% { transform: rotate(-6deg); }
+  70% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@media (max-width: 600px) {
+  .bloque-bolas {
+    padding: 1.35rem 1rem 1.5rem;
+  }
+
+  .guirnalda-bolas {
+    gap: 0.5rem;
+  }
+
+  .esfera-bola.liquid-orb {
+    --orb-size: 78px;
+  }
+
+  .bola-casquillo {
+    width: 18px;
+    height: 10px;
+  }
+
+  .bola-mensaje {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bola-colgante.activa .bola-conjunto {
+    animation: none;
+  }
+}
